@@ -1,0 +1,22 @@
+# FiftyFifty
+
+**Split expenses. Stay friends.**
+
+FiftyFifty is a simple and smart expense-sharing app that helps friends, families, roommates, and travel groups track shared expenses without the confusion.
+
+Create groups, add expenses, split bills fairly, and instantly see who owes whom. Whether you're planning a trip, sharing rent, dining out, or managing household expenses, FiftyFifty keeps everyone's balances clear and up to date.
+
+### Features
+
+* Create groups for trips, roommates, couples, or families
+* Split expenses equally or with custom amounts
+* Track balances in real time
+* Upload bill receipts
+* View complete expense history
+* Settle debts easily
+* Smart spending insights (coming soon)
+* Beautiful, fast, and easy-to-use interface
+
+No spreadsheets. No awkward calculations. Just fair sharing.
+
+**FiftyFifty — because every shared expense deserves a fair split.**
