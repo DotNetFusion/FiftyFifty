@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Splitter</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="landingView" class="landing-view">
+      <div class="landing-card">
+        <div class="landing-badge">Premium Expense Management</div>
+        <h1>Expense Splitter</h1>
+        <p>Split expenses easily with friends.</p>
+        <button id="enterBtn" class="enter-btn">Enter</button>
+      </div>
+    </div>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <div id="appShell" class="app-shell hidden">`
+      <aside id="sidebar" class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">✦</div>
+          <div>
+            <h2>Expense Splitter</h2>
+            <p>Glass dashboard</p>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-btn active" data-view="dashboard">📊 Dashboard</button>
+          <button class="nav-btn" data-view="friends">👥 Friends</button>
+          <button class="nav-btn" data-view="groups">🧩 Groups</button>
+          <button class="nav-btn" data-view="expenses">🧾 Expenses</button>
+          <button class="nav-btn" data-view="activity">📈 Activity</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="themeToggle" class="ghost-btn">🌙 Dark</button>
+          <div class="user-pill">
+            <span>👤</span>
+            <span id="userNamePill">Guest</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <h3 id="pageTitle">Dashboard</h3>
+            <p id="pageSubtitle">Smart split tracking for your circle</p>
+          </div>
+          <div class="topbar-actions">
+            <div class="search-box">
+              <span>🔎</span>
+              <input id="globalSearch" type="text" placeholder="Search this view" />
+            </div>
+            <button id="mobileNavToggle" class="ghost-btn">☰</button>
+          </div>
+        </header>
+
+        <section id="loginView" class="view active">
+          <div class="login-card glass-card">
+            <h3>Welcome aboard</h3>
+            <p>Enter your name to begin splitting and tracking expenses.</p>
+            <form id="loginForm" class="stack-form">
+              <label for="nameInput">Your Name</label>
+              <input id="nameInput" type="text" placeholder="e.g. Rahul" required />
+              <button type="submit" class="primary-btn">Continue</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="dashboardView" class="view hidden">
+          <div class="hero-row glass-card">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h3 id="dashboardGreeting">Welcome back</h3>
+              <p id="dashboardSummary">Track paid amounts, balances, and recent activity in one place.</p>
+            </div>
+            <div class="hero-chip">
+              <span>⚡</span>
+              <strong id="overallBalanceText">Balanced</strong>
+            </div>
+          </div>
+
+          <div id="summaryCards" class="summary-grid"></div>
+
+          <div class="dashboard-grid">
+            <div class="glass-card">
+              <div class="section-header">
+                <h4>Recent Activity</h4>
+                <button class="ghost-btn small" data-view="activity">View all</button>
+              </div>
+              <div id="recentActivity" class="activity-list"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="section-header">
+                <h4>Quick Buttons</h4>
+              </div>
+              <div class="quick-grid">
+                <button class="quick-btn" data-action="add-friend">➕ Add Friend</button>
+                <button class="quick-btn" data-action="create-group">🧩 Create Group</button>
+                <button class="quick-btn" data-action="add-expense">🧾 Add Expense</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="friendsView" class="view hidden">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">People</p>
+              <h3>Friends</h3>
+            </div>
+            <div class="section-actions">
+              <button id="addFriendBtn" class="primary-btn">+ Add Friend</button>
+            </div>
+          </div>
+          <div class="toolbar glass-card">
+            <div class="toolbar-row">
+              <label class="toolbar-label">Sort by</label>
+              <button id="sortFriendsBtn" class="ghost-btn small">Alphabetical</button>
+            </div>
+          </div>
+          <div id="friendsList" class="card-list"></div>
+        </section>
+
+        <section id="groupsView" class="view hidden">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Circles</p>
+              <h3>Groups</h3>
+            </div>
+            <button id="addGroupBtn" class="primary-btn">+ Create Group</button>
+          </div>
+          <div id="groupsList" class="card-list"></div>
+        </section>
+
+        <section id="expensesView" class="view hidden">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Transactions</p>
+              <h3>Expenses</h3>
+            </div>
+            <button id="addExpenseBtn" class="primary-btn">+ Add Expense</button>
+          </div>
+          <div class="filters glass-card">
+            <div class="filter-grid">
+              <label>
+                <span>Date</span>
+                <input id="filterDate" type="date" />
+              </label>
+              <label>
+                <span>Friend</span>
+                <select id="filterFriend"><option value="">All</option></select>
+              </label>
+              <label>
+                <span>Group</span>
+                <select id="filterGroup"><option value="">All</option></select>
+              </label>
+              <label>
+                <span>Category</span>
+                <select id="filterCategory">
+                  <option value="">All</option>
+                  <option value="Food">🍕 Food</option>
+                  <option value="Fuel">⛽ Fuel</option>
+                  <option value="Hotel">🏨 Hotel</option>
+                  <option value="Movie">🎬 Movie</option>
+                  <option value="Shopping">🛒 Shopping</option>
+                  <option value="Travel">✈ Travel</option>
+                  <option value="Other">📦 Other</option>
+                </select>
+              </label>
+              <button id="clearFiltersBtn" class="ghost-btn small">Reset</button>
+            </div>
+          </div>
+          <div id="expensesList" class="card-list"></div>
+        </section>
+
+        <section id="activityView" class="view hidden">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Timeline</p>
+              <h3>Activity</h3>
+            </div>
+          </div>
+          <div id="activityList" class="activity-list full"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalLayer" class="modal-layer hidden">
+      <div class="modal-card glass-card">
+        <div class="modal-header">
+          <h4 id="modalTitle">Dialog</h4>
+          <button id="modalClose" class="ghost-btn small">✕</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
